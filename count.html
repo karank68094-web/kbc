@@ -1,38 +1,39 @@
 <!DOCTYPE html>
- 
-<html>
+<html lang="en">
 <head>
-<title>setInterval, Clear Interval</title>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" type="image/png" href="https://3.bp.blogspot.com/-py5FbTZgvjo/YDi1bsQq16I/AAAAAAAACB0/BxejbJBcHA4AVfkB33WYC3YlVmxElM7BwCK4BGAYYCw/s1600/Varanasi%2BSoftware%2BJunction%2BPhone%2BLogo.png">
-   
- <script>
-var n=0;
-var loop;
+    <meta charset="UTF-8">
 
-function startCount()
-{
-loop=setInterval(f,2000);
-}	
-function f()
-{
-n++;
-document.getElementById("output").innerHTML=n;
-
-
-}
-function stopCount()
-{
-clearInterval(loop);
-}	
- </script>
+    
 </head>
+
 <body>
- Output<div id="output"></div><br/>
- 
- <input type="button" value="Start Counting" onclick="startCount()"><br/>
- <input type="button" value="Stop Counting" onclick="stopCount()"><br/>
- 
+ <button id="bttnup" onclick="up()">Up Counter</button><br> <button id="bttndown" onclick="down()">Down Counter</button>
+<script>
+let nup=0;
+let ndown=30;
+let downtimer=null,uptimer=null;
+function up()
+{
+uptimer=setInterval(countup,1000);
+}
+function down()
+{
+downtimer=setInterval(countdown,1000);
+}
+function countup()
+{
+nup++;
+if(nup>=30)
+clearInterval(uptimer);
+document.querySelector("#bttnup").textContent=nup;
+}
+function countdown()
+{
+ndown--;
+if(nup>=30)
+clearInterval(downtimer);
+document.querySelector("#bttndown").textContent=ndown;
+}
+</script>
 </body>
 </html>
